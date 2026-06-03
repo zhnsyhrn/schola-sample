@@ -33,11 +33,12 @@ body {
 }
 
 /* On real mobile screens, remove padding and fill viewport */
-@media (max-width: 480px) {
+@media (max-width: 768px) {
   body {
     padding: 0;
     background: #ffffff;
     align-items: flex-start;
+    min-height: 100dvh;
   }
 }
 
@@ -55,10 +56,11 @@ body {
 }
 
 /* On real mobile screens, fill the entire viewport */
-@media (max-width: 480px) {
+@media (max-width: 768px) {
   .app-container {
-    width: 100vw;
-    height: 100dvh; /* dynamic viewport height — hides browser chrome */
+    width: 100%;
+    min-height: 100dvh;
+    height: auto;
     border-radius: 0;
     box-shadow: none;
   }
