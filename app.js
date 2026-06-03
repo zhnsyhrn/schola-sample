@@ -217,6 +217,10 @@ btnQuestRestart.addEventListener("click", resetToOnboarding);
 
 // Helpers
 function showScreen(screen) {
+  const container = document.querySelector(".app-container");
+  if (container) {
+    container.scrollTop = 0;
+  }
   [screenOnboarding, screenQuest, screenReveal, screenResults].forEach(s => {
     s.classList.remove("active");
   });
@@ -233,6 +237,10 @@ function resetGemInventory() {
 }
 
 function loadScenario(index) {
+  const container = document.querySelector(".app-container");
+  if (container) {
+    container.scrollTop = 0;
+  }
   currentStep = index;
   const currentScenario = scenarios[index];
   
