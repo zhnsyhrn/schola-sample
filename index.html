@@ -6,7 +6,7 @@
   <title>Schola - Everyday Hero Skill Quest</title>
   <!-- Google Fonts Poppins & Material Icons -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Material+Icons&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=60">
+  <link rel="stylesheet" href="style.css?v=62">
 </head>
 <body>
 
@@ -112,56 +112,75 @@
 
     <!-- Results Dashboard Screen -->
     <div id="screen-results" class="screen">
-      <div class="congrats-header">
-        <h2>Chest Unlocked! 🎉</h2>
-        <p><span id="user-display-name">Hero</span>, your top superpower gem is:</p>
+      <!-- Top Bar Header with name and XP -->
+      <div class="results-top-bar">
+        <div class="results-unlocked-title"><span id="user-display-name">Hero</span>, kau dah unlock!</div>
+        <div class="xp-pill"><span class="material-icons">stars</span> 100/100 XP</div>
       </div>
 
-      <!-- Superpower Card -->
-      <div class="superpower-card">
-        <div class="superpower-badge">
-          <span class="material-icons" id="superpower-icon">stars</span>
+      <!-- Strength Card (Who they are) -->
+      <div class="strength-card">
+        <div class="strength-icon-container">
+          <span class="material-icons" id="superpower-icon">favorite</span>
         </div>
-        <h3 id="superpower-title">Superpower Name</h3>
-        <p id="superpower-description">Professional definition of the everyday strength.</p>
+        <div class="strength-label">KEKUATAN KAU</div>
+        <h2 id="superpower-title">Natural Connector</h2>
+        <p id="superpower-description">Kau ada bakat semula jadi untuk faham dan sambung hati orang lain.</p>
       </div>
 
-      <!-- Role Model Section -->
-      <div class="section-title">Meet Your Career Guardian</div>
-      
-      <div class="role-model-card">
-        <div class="role-model-header">
-          <div class="role-model-avatar">
-            <span class="material-icons">account_circle</span>
-          </div>
-          <div>
-            <h4 id="rm-name">Aiman, 24</h4>
-            <p id="rm-title">Role at Company</p>
-          </div>
-        </div>
+      <!-- Tags row -->
+      <div class="strength-tags" id="strength-tags">
+        <!-- Will be dynamically injected based on superpower category -->
+      </div>
+
+      <!-- Quote Box -->
+      <div class="strength-summary-quote">
+        <p id="strength-quote-text">"Hari yang kau reka tadi — tolong adik, organize lepak, dengar kawan — semua tu kekuatan kau yang sebenar."</p>
+      </div>
+
+      <!-- Guardian Card (Initially Hidden, revealed by CTA click) -->
+      <div id="guardian-section" class="guardian-section hidden">
+        <div class="section-title">Meet Your Career Guardian</div>
         
-        <div class="role-model-stats">
-          <div class="stat-badge">
-            <span class="material-icons">workspace_premium</span>
-            <span id="rm-scholarship">Scholarship</span>
+        <div class="role-model-card">
+          <div class="role-model-header">
+            <div class="role-model-avatar">
+              <span class="material-icons">account_circle</span>
+            </div>
+            <div>
+              <h4 id="rm-name">Aiman, 24</h4>
+              <p id="rm-title">Role at Company</p>
+            </div>
           </div>
-          <div class="stat-badge highlight">
-            <span class="material-icons">payments</span>
-            <span id="rm-salary">RM 4,000 - 6,000 / mo</span>
+          
+          <div class="role-model-stats">
+            <div class="stat-badge">
+              <span class="material-icons">workspace_premium</span>
+              <span id="rm-scholarship">Scholarship</span>
+            </div>
+            <div class="stat-badge highlight">
+              <span class="material-icons">payments</span>
+              <span id="rm-salary">RM 4,000 - 6,000 / mo</span>
+            </div>
           </div>
-        </div>
 
-        <p class="role-model-quote" id="rm-quote">
-          "Quote from role model..."
-        </p>
+          <p class="role-model-quote" id="rm-quote">
+            "Quote from role model..."
+          </p>
+        </div>
       </div>
 
       <!-- Call To Actions -->
       <div class="action-footer">
-        <a href="https://schola.org.my/en" target="_blank" class="btn btn-primary btn-block">
+        <button id="btn-show-guardian" class="btn btn-primary btn-block">
+          Tengok siapa macam kau <span class="material-icons">arrow_forward</span>
+        </button>
+        
+        <a href="https://schola.org.my/en" target="_blank" id="btn-explore-careers" class="btn btn-primary btn-block hidden">
           Explore Scholarships & Careers <span class="material-icons">explore</span>
         </a>
-        <button id="btn-restart" class="btn btn-secondary btn-block">
+        
+        <button id="btn-restart" class="btn btn-secondary btn-block hidden">
           Restart Quest <span class="material-icons">refresh</span>
         </button>
       </div>
@@ -170,6 +189,6 @@
 
   </div>
 
-  <script src="app.js?v=60"></script>
+  <script src="app.js?v=62"></script>
 </body>
 </html>

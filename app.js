@@ -203,6 +203,16 @@ const resetToOnboarding = () => {
   }
 
   
+  const btnShowGuardian = document.getElementById("btn-show-guardian");
+  const btnExploreCareers = document.getElementById("btn-explore-careers");
+  const btnRestartElement = document.getElementById("btn-restart");
+  const guardianSection = document.getElementById("guardian-section");
+
+  if (btnShowGuardian) btnShowGuardian.classList.remove("hidden");
+  if (btnExploreCareers) btnExploreCareers.classList.add("hidden");
+  if (btnRestartElement) btnRestartElement.classList.add("hidden");
+  if (guardianSection) guardianSection.classList.add("hidden");
+  
   // Reset chest classes for next run
   chestBox.className = "chest-box";
   chestIcon.innerText = "lock";
@@ -472,16 +482,69 @@ function processResults() {
       }
     }
     
-    // Render Results Screen data
+    // REDESIGNED Strength details matching Screen 3 mockup layout
+    const strengthDetails = {
+      empathetic_communication: {
+        title: "Natural Connector",
+        description: "Kau ada bakat semula jadi untuk faham dan sambung hati orang lain.",
+        icon: "favorite",
+        tags: ["Empati", "Komunikasi", "Kepimpinan"],
+        quote: `"Hari yang kau reka tadi — tolong adik, organize lepak, dengar kawan — semua tu kekuatan kau yang sebenar."`
+      },
+      conflict_resolution: {
+        title: "Harmony Builder",
+        description: "Kau ada kebolehan semula jadi untuk redakan keadaan tegang dan bantu rakan-rakan capai kata sepakat.",
+        icon: "handshake",
+        tags: ["Rundingan", "Keharmonian", "Kerjasama"],
+        quote: `"Pilihan yang kau buat tadi — berbincang dengan vendor, membawa kedamaian dalam perselisihan — itulah kekuatan sebenar kau."`
+      },
+      strategic_resource: {
+        title: "Smart Planner",
+        description: "Kau bijak merancang dan memaksimumkan sumber yang terhad untuk menyelesaikan masalah yang sukar.",
+        icon: "query_stats",
+        tags: ["Logik", "Analisis", "Perancangan"],
+        quote: `"Pengiraan yang kau buat tadi — merancang bajet Hari Kantin, menyusun kerja kumpulan — itulah kekuatan sebenar kau."`
+      }
+    };
+
+    const details = strengthDetails[topDimension];
     const superpower = superpowers[topDimension];
-    userDisplayName.innerText = userName;
-    superpowerTitle.innerText = superpower.title;
-    superpowerDescription.innerText = superpower.description;
-    superpowerIcon.innerText = superpower.icon;
     
-    const superCard = document.querySelector(".superpower-card");
-    if (superCard) {
-      superCard.className = "superpower-card " + topDimension;
+    // Update top bar title
+    document.querySelector(".results-unlocked-title").innerHTML = `<span id="user-display-name">${userName}</span>, kau dah unlock!`;
+    
+    // Redesigned Strength Card DOM bindings
+    superpowerTitle.innerText = details.title;
+    superpowerDescription.innerText = details.description;
+    superpowerIcon.innerText = details.icon;
+    
+    // Apply dynamic colored theme classes
+    const strengthCard = document.querySelector(".strength-card");
+    if (strengthCard) {
+      strengthCard.className = "strength-card " + topDimension;
+    }
+    
+    // Render tag pills dynamically
+    const tagsRow = document.getElementById("strength-tags");
+    if (tagsRow) {
+      tagsRow.innerHTML = "";
+      const colors = ["tag-purple", "tag-teal", "tag-amber"];
+      details.tags.forEach((tag, i) => {
+        const span = document.createElement("span");
+        span.className = `tag-pill ${colors[i] || "tag-purple"}`;
+        span.innerText = tag;
+        tagsRow.appendChild(span);
+      });
+    }
+    
+    // Render dynamic Malay quote box
+    const quoteText = document.getElementById("strength-quote-text");
+    if (quoteText) {
+      quoteText.innerText = details.quote;
+    }
+    const quoteContainer = document.querySelector(".strength-summary-quote");
+    if (quoteContainer) {
+      quoteContainer.className = "strength-summary-quote " + topDimension;
     }
     
     // Render matched role model
@@ -493,4 +556,36 @@ function processResults() {
     
     showScreen(screenResults);
   }, 3800);
+}
+
+// Interactive button click to show the Career Guardian section
+const btnShowGuardian = document.getElementById("btn-show-guardian");
+const btnExploreCareers = document.getElementById("btn-explore-careers");
+const btnRestartElement = document.getElementById("btn-restart");
+const guardianSection = document.getElementById("guardian-section");
+
+if (btnShowGuardian) {
+  btnShowGuardian.addEventListener("click", () => {
+    if (guardianSection) {
+      guardianSection.classList.remove("hidden");
+    }
+    btnShowGuardian.classList.add("hidden");
+    if (btnExploreCareers) {
+      btnExploreCareers.classList.remove("hidden");
+    }
+    if (btnRestartElement) {
+      btnRestartElement.classList.remove("hidden");
+    }
+    
+    // Scroll container down smoothly to show guardian card
+    const container = document.querySelector(".app-container");
+    if (container) {
+      setTimeout(() => {
+        container.scrollTo({
+          top: container.scrollHeight,
+          behavior: "smooth"
+        });
+      }, 100);
+    }
+  });
 }
