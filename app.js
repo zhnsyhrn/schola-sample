@@ -479,6 +479,11 @@ function processResults() {
     superpowerDescription.innerText = superpower.description;
     superpowerIcon.innerText = superpower.icon;
     
+    const superCard = document.querySelector(".superpower-card");
+    if (superCard) {
+      superCard.className = "superpower-card " + topDimension;
+    }
+    
     // Render matched role model
     rmName.innerText = superpower.roleModel.name;
     rmTitle.innerText = superpower.roleModel.title;
