@@ -359,7 +359,7 @@ function renderVisual(type) {
             <span class="chat-group-status">Mei Ling, Hafiz, You</span>
           </div>
         </div>
-        <div class="chat-visual">
+        <div class="chat-visual" id="chat-visual-container">
           <div class="chat-time-separator">Yesterday</div>
           <div class="chat-bubble incoming">
             <span class="chat-name">Mei Ling</span>
@@ -380,12 +380,32 @@ function renderVisual(type) {
             <span class="message-status">Sent ✓</span>
           </div>
         </div>
+        
+        <!-- Animated Scroll Hint Overlay -->
+        <div class="chat-scroll-hint" id="chat-scroll-hint">
+          <span class="material-icons" style="font-size: 0.85rem;">keyboard_double_arrow_down</span>
+          <span>scroll to read</span>
+        </div>
+
         <div class="phone-chat-input">
           <div class="input-placeholder">Type a message...</div>
           <span class="material-icons send-btn">send</span>
         </div>
       </div>
     `;
+
+    // Hide scroll hint once scrolled
+    const chatVisual = document.getElementById("chat-visual-container");
+    const scrollHint = document.getElementById("chat-scroll-hint");
+    if (chatVisual && scrollHint) {
+      chatVisual.addEventListener("scroll", () => {
+        if (chatVisual.scrollTop > 5) {
+          scrollHint.classList.add("hidden");
+        } else {
+          scrollHint.classList.remove("hidden");
+        }
+      });
+    }
   } else if (type === "spreadsheet") {
     // Render Hari Kantin bubble tea stall inventory table
     scenarioVisualContainer.innerHTML = `
