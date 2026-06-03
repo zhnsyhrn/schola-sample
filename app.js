@@ -486,32 +486,29 @@ function processResults() {
     const strengthDetails = {
       empathetic_communication: {
         title: "Natural Connector",
-        description: "Kau ada bakat semula jadi untuk faham dan sambung hati orang lain.",
+        description: "You have a natural talent to understand and connect with other people's hearts.",
         icon: "favorite",
-        tags: ["Empati", "Komunikasi", "Kepimpinan"],
-        quote: `"Hari yang kau reka tadi — tolong adik, organize lepak, dengar kawan — semua tu kekuatan kau yang sebenar."`
+        tags: ["Empathy", "Communication", "Leadership"],
+        quote: `"The actions you chose today — sharing your meal, listening to your friends, connecting with others — that is your true strength."`
       },
       conflict_resolution: {
         title: "Harmony Builder",
-        description: "Kau ada kebolehan semula jadi untuk redakan keadaan tegang dan bantu rakan-rakan capai kata sepakat.",
+        description: "You naturally bring harmony to tense situations and help friends resolve arguments.",
         icon: "handshake",
-        tags: ["Rundingan", "Keharmonian", "Kerjasama"],
-        quote: `"Pilihan yang kau buat tadi — berbincang dengan vendor, membawa kedamaian dalam perselisihan — itulah kekuatan sebenar kau."`
+        tags: ["Negotiation", "Harmony", "Teamwork"],
+        quote: `"The choices you made today — negotiating with vendors, bringing peace to disputes — that is your true strength."`
       },
       strategic_resource: {
         title: "Smart Planner",
-        description: "Kau bijak merancang dan memaksimumkan sumber yang terhad untuk menyelesaikan masalah yang sukar.",
+        description: "You maximize limited resources to solve complex structural challenges.",
         icon: "query_stats",
-        tags: ["Logik", "Analisis", "Perancangan"],
-        quote: `"Pengiraan yang kau buat tadi — merancang bajet Hari Kantin, menyusun kerja kumpulan — itulah kekuatan sebenar kau."`
+        tags: ["Logic", "Analysis", "Planning"],
+        quote: `"The calculations you made today — stretching budgets, dividing resources — that is your true strength."`
       }
     };
 
     const details = strengthDetails[topDimension];
     const superpower = superpowers[topDimension];
-    
-    // Update top bar title
-    document.querySelector(".results-unlocked-title").innerHTML = `<span id="user-display-name">${userName}</span>, kau dah unlock!`;
     
     // Redesigned Strength Card DOM bindings
     superpowerTitle.innerText = details.title;
