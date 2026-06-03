@@ -93,7 +93,11 @@ const superpowers = {
     icon: "handshake",
     roleModel: {
       name: "Aiman, 24",
-      title: "Operations Associate at Grab Malaysia",
+      title: "Operations Associate at Grab",
+      nickname: "Aiman",
+      ambition: "Prefect / Mediator",
+      passions: ["🤝", "⚽", "🚚"],
+      avatar: "Public/role_model_aiman.png",
       scholarship: "Creador Scholarship Recipient",
       salary: "RM 4,000 - RM 6,000 / mo",
       quote: "I used to resolve arguments in the school prefect room. Now, I balance logistics and manage driver relations for thousands of Grab partners!"
@@ -106,6 +110,10 @@ const superpowers = {
     roleModel: {
       name: "Syira, 23",
       title: "Learning Designer at Teach for Malaysia",
+      nickname: "Syira",
+      ambition: "Cartoonist / Teacher",
+      passions: ["🎨", "📝", "👩‍🏫"],
+      avatar: "Public/role_model_syira.png",
       scholarship: "Petronas Scholarship Recipient",
       salary: "RM 3,800 - RM 5,000 / mo",
       quote: "Drawing simple cartoons to explain science to my siblings was just fun. Now, I design educational curriculum packages used in government schools nationwide!"
@@ -117,7 +125,11 @@ const superpowers = {
     icon: "query_stats",
     roleModel: {
       name: "Darren, 25",
-      title: "Financial Analyst at Shopee Malaysia",
+      title: "Financial Analyst at Shopee",
+      nickname: "Darren",
+      ambition: "Auditor / Tech Planner",
+      passions: ["📊", "🎮", "💰"],
+      avatar: "Public/role_model_darren.png",
       scholarship: "Yayasan Sime Darby Scholar",
       salary: "RM 4,500 - RM 5,800 / mo",
       quote: "Stretching a tiny RM 50 school project budget taught me practical optimization. Today, I track millions of ringgit in operational margins!"
@@ -545,8 +557,17 @@ function processResults() {
     }
     
     // Render matched role model
-    rmName.innerText = superpower.roleModel.name;
-    rmTitle.innerText = superpower.roleModel.title;
+    document.getElementById("rm-name").innerText = superpower.roleModel.name;
+    document.getElementById("rm-title").innerText = superpower.roleModel.title;
+    document.getElementById("rm-avatar-img").src = superpower.roleModel.avatar;
+    document.getElementById("rm-nickname").innerText = superpower.roleModel.nickname;
+    document.getElementById("rm-ambition").innerText = superpower.roleModel.ambition;
+    
+    const passionsContainer = document.getElementById("rm-passions");
+    if (passionsContainer) {
+      passionsContainer.innerHTML = superpower.roleModel.passions.map(emoji => `<span class="passion-emoji">${emoji}</span>`).join("");
+    }
+    
     rmScholarship.innerText = superpower.roleModel.scholarship;
     rmSalary.innerText = superpower.roleModel.salary;
     rmQuote.innerText = `"${superpower.roleModel.quote}"`;

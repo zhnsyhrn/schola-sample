@@ -820,47 +820,107 @@ h1 {
 .role-model-card {
   background: #ffffff;
   border: 1.5px solid #d0e8ff; /* Clean light blue brand border */
-  border-radius: 20px;
-  padding: 18px;
+  border-radius: 24px;
+  padding: 24px 20px;
   margin-bottom: 20px;
-  box-shadow: 0 6px 20px rgba(52, 175, 250, 0.05);
+  box-shadow: 0 8px 30px rgba(52, 175, 250, 0.06);
+  text-align: center;
 }
 
-.role-model-header {
+.role-model-photo-wrapper {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  background: #9bd3ff;
+  border-radius: 18px;
+  overflow: visible;
   display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
-.role-model-avatar {
-  background: linear-gradient(135deg, #34affa 0%, #1b9ef2 100%);
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  color: #ffffff;
-  display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  box-shadow: 0 4px 10px rgba(52, 175, 250, 0.2);
-  flex-shrink: 0;
+  margin-bottom: 24px;
+  border: 1.5px solid #73c2ff;
 }
 
-.role-model-avatar .material-icons {
-  font-size: 1.8rem;
+.role-model-badge-tab {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #FFD54F; /* Yellow badge header tab */
+  color: #000000;
+  padding: 6px 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(255, 213, 79, 0.4);
+  text-align: center;
+  z-index: 10;
+  min-width: 140px;
+  border: 1.5px solid #ffca28;
+  white-space: nowrap;
 }
 
-.role-model-header h4 {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--color-text-dark);
-  line-height: 1.3;
+.rm-badge-name {
+  font-size: 0.825rem;
+  font-weight: 800;
+  line-height: 1.25;
 }
 
-.role-model-header p {
+.rm-badge-title {
+  font-size: 0.65rem;
+  font-weight: 600;
+  opacity: 0.85;
+  margin-top: 1px;
+}
+
+.role-model-photo {
+  height: 95%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.role-model-details {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.rm-info-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.rm-info-label {
   font-size: 0.78rem;
   color: var(--color-text-medium);
-  margin-top: 2px;
+  font-weight: 400;
+}
+
+.rm-info-value {
+  font-size: 0.95rem;
+  color: var(--color-text-dark);
+  font-weight: 800;
+}
+
+.rm-passions-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.passion-emoji {
+  font-size: 1.3rem;
+  background: #f8fafc;
+  padding: 6px 12px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+  display: inline-flex;
+  border: 1.5px solid #e2e8f0;
 }
 
 .role-model-stats {

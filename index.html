@@ -6,7 +6,7 @@
   <title>Schola - Everyday Hero Skill Quest</title>
   <!-- Google Fonts Poppins & Material Icons -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Material+Icons&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=64">
+  <link rel="stylesheet" href="style.css?v=65">
 </head>
 <body>
 
@@ -138,16 +138,38 @@
         <div class="section-title">Meet Your Career Guardian</div>
         
         <div class="role-model-card">
-          <div class="role-model-header">
-            <div class="role-model-avatar">
-              <span class="material-icons">account_circle</span>
+          <!-- Main Photo Section with Yellow Header Tab -->
+          <div class="role-model-photo-wrapper">
+            <div class="role-model-badge-tab">
+              <div id="rm-name" class="rm-badge-name">Aiman, 24</div>
+              <div id="rm-title" class="rm-badge-title">Operations Associate</div>
             </div>
-            <div>
-              <h4 id="rm-name">Aiman, 24</h4>
-              <p id="rm-title">Role at Company</p>
+            <img id="rm-avatar-img" src="Public/role_model_aiman.png" alt="Role Model Avatar" class="role-model-photo">
+          </div>
+
+          <!-- Info Details Section -->
+          <div class="role-model-details">
+            <div class="rm-info-group">
+              <span class="rm-info-label">People call me:</span>
+              <span id="rm-nickname" class="rm-info-value">Aiman</span>
+            </div>
+            
+            <div class="rm-info-group">
+              <span class="rm-info-label">My ambitions in school:</span>
+              <span id="rm-ambition" class="rm-info-value">Prefect / Mediator</span>
+            </div>
+
+            <div class="rm-info-group">
+              <span class="rm-info-label">My passions:</span>
+              <div class="rm-passions-row" id="rm-passions">
+                <span class="passion-emoji">🤝</span>
+                <span class="passion-emoji">⚽</span>
+                <span class="passion-emoji">🚚</span>
+              </div>
             </div>
           </div>
           
+          <!-- Scholarship and Salary Badges -->
           <div class="role-model-stats">
             <div class="stat-badge">
               <span class="material-icons">workspace_premium</span>
@@ -159,6 +181,7 @@
             </div>
           </div>
 
+          <!-- Quote -->
           <p class="role-model-quote" id="rm-quote">
             "Quote from role model..."
           </p>
@@ -184,6 +207,6 @@
 
   </div>
 
-  <script src="app.js?v=64"></script>
+  <script src="app.js?v=65"></script>
 </body>
 </html>
