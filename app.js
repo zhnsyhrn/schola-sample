@@ -101,7 +101,27 @@ const superpowers = {
       scholarship: "Creador Scholarship Recipient",
       salary: "RM 4,000 - RM 6,000 / mo",
       quote: "I used to resolve arguments in the school prefect room. Now, I balance logistics and manage driver relations for thousands of Grab partners!"
-    }
+    },
+    careers: [
+      {
+        title: "Operations Manager",
+        subtitle: "Pengurus Operasi",
+        description: "They keep businesses running smoothly by coordinating teams and solving problems fast!",
+        icon: "🏢",
+        bgColor: "#E3F2FD",
+        salary: "RM 5,000 – 9,000 / mo",
+        link: "https://schola.org.my/en/directory/all-jobs"
+      },
+      {
+        title: "HR Business Partner",
+        subtitle: "Rakan Kongsi HR",
+        description: "They help companies build great teams and create a positive workplace culture!",
+        icon: "🤝",
+        bgColor: "#E8F5E9",
+        salary: "RM 4,500 – 7,500 / mo",
+        link: "https://schola.org.my/en/directory/all-jobs"
+      }
+    ]
   },
   empathetic_communication: {
     title: "Inspiration Emerald (Empathetic Communication)",
@@ -117,7 +137,27 @@ const superpowers = {
       scholarship: "Petronas Scholarship Recipient",
       salary: "RM 3,800 - RM 5,000 / mo",
       quote: "Drawing simple cartoons to explain science to my siblings was just fun. Now, I design educational curriculum packages used in government schools nationwide!"
-    }
+    },
+    careers: [
+      {
+        title: "Content Creator",
+        subtitle: "Pencipta Kandungan",
+        description: "They create engaging videos, stories, and posts that inspire and entertain millions!",
+        icon: "🎨",
+        bgColor: "#FFF3E0",
+        salary: "RM 3,500 – 7,000 / mo",
+        link: "https://schola.org.my/en/directory/all-jobs"
+      },
+      {
+        title: "Learning Designer",
+        subtitle: "Pereka Pembelajaran",
+        description: "They design fun and effective lessons that make learning feel like an adventure!",
+        icon: "📚",
+        bgColor: "#F3E5F5",
+        salary: "RM 4,000 – 6,500 / mo",
+        link: "https://schola.org.my/en/directory/all-jobs"
+      }
+    ]
   },
   strategic_resource: {
     title: "Logic Sapphire (Resource Management)",
@@ -133,7 +173,27 @@ const superpowers = {
       scholarship: "Yayasan Sime Darby Scholar",
       salary: "RM 4,500 - RM 5,800 / mo",
       quote: "Stretching a tiny RM 50 school project budget taught me practical optimization. Today, I track millions of ringgit in operational margins!"
-    }
+    },
+    careers: [
+      {
+        title: "Financial Analyst",
+        subtitle: "Penganalisis Kewangan",
+        description: "They analyze money flows and help companies make smart financial decisions!",
+        icon: "📊",
+        bgColor: "#E8F5E9",
+        salary: "RM 4,500 – 8,000 / mo",
+        link: "https://schola.org.my/en/directory/all-jobs"
+      },
+      {
+        title: "Data Analyst",
+        subtitle: "Penganalisis Data",
+        description: "They turn raw numbers into powerful insights that drive business strategy!",
+        icon: "🔍",
+        bgColor: "#E3F2FD",
+        salary: "RM 4,000 – 7,500 / mo",
+        link: "https://schola.org.my/en/directory/all-jobs"
+      }
+    ]
   }
 };
 
@@ -359,7 +419,7 @@ function renderVisual(type) {
     // Render Canteen visual using the generated 2D cartoon image
     scenarioVisualContainer.innerHTML = `
       <div class="canteen-visual">
-        <img src="Public/canteen_lunch.png?v=2" alt="Aiman's Canteen Lunch" class="canteen-visual-img">
+        <img src="Public/canteen_option_a.png" alt="Aiman at the Canteen" class="canteen-visual-img">
       </div>
     `;
   } else if (type === "chat") {
@@ -567,6 +627,31 @@ function processResults() {
     rmScholarship.innerText = superpower.roleModel.scholarship;
     rmSalary.innerText = superpower.roleModel.salary;
     rmQuote.innerText = `"${superpower.roleModel.quote}"`;
+
+    // Render Career Cards
+    const careerContainer = document.getElementById("career-cards-container");
+    if (careerContainer && superpower.careers) {
+      careerContainer.innerHTML = superpower.careers.map(career => `
+        <div class="career-card">
+          <div class="career-card-illustration" style="background:${career.bgColor}">
+            <span class="career-card-emoji">${career.icon}</span>
+            <span class="career-bookmark material-icons">bookmark_border</span>
+          </div>
+          <div class="career-card-body">
+            <div class="career-title">${career.title}</div>
+            <div class="career-subtitle">${career.subtitle}</div>
+            <p class="career-description">${career.description}</p>
+            <div class="career-salary-row">
+              <span class="career-salary-label">Starting salary:</span>
+              <span class="career-salary-value">${career.salary}</span>
+            </div>
+            <a href="${career.link}" target="_blank" class="career-learn-more">
+              Learn More <span class="material-icons" style="font-size:0.85rem;vertical-align:middle;">north_east</span>
+            </a>
+          </div>
+        </div>
+      `).join("");
+    }
     
     showScreen(screenResults);
   }, 3800);

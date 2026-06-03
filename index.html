@@ -6,7 +6,7 @@
   <title>Schola - Everyday Hero Skill Quest</title>
   <!-- Google Fonts Poppins & Material Icons -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Material+Icons&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=74">
+  <link rel="stylesheet" href="style.css?v=77">
 </head>
 <body>
 
@@ -139,8 +139,8 @@
 
 
       <!-- Guardian Card (Initially Hidden, revealed by CTA click) -->
-      <div id="guardian-section" class="guardian-section hidden">
-        <div class="section-title">Meet Your Career Guardian</div>
+      <div id="guardian-section" class="guardian-section">
+        <div class="section-title">People Like You</div>
         
         <div class="role-model-card">
           <!-- Main Photo Section with Yellow Header Tab -->
@@ -185,17 +185,25 @@
         </div>
       </div>
 
+      <!-- Career Paths Section -->
+      <div id="career-section" class="career-section">
+        <div class="section-title">Careers That Suit You</div>
+        <div id="career-cards-container" class="career-cards-container">
+          <!-- Dynamically injected -->
+        </div>
+      </div>
+
       <!-- Call To Actions -->
       <div class="action-footer">
-        <button id="btn-show-guardian" class="btn btn-primary btn-block">
+        <button id="btn-show-guardian" class="btn btn-primary btn-block hidden">
           See who is like you <span class="material-icons">arrow_forward</span>
         </button>
         
-        <a href="https://schola.org.my/en" target="_blank" id="btn-explore-careers" class="btn btn-primary btn-block hidden">
-          Explore Scholarships & Careers <span class="material-icons">explore</span>
+        <a href="https://schola.org.my/en/gaji-goals?origin=hamburger" target="_blank" id="btn-explore-careers" class="btn btn-primary btn-block">
+          Continue: Gaji Goals 🎮 <span class="material-icons">arrow_forward</span>
         </a>
         
-        <button id="btn-restart" class="btn btn-secondary btn-block hidden">
+        <button id="btn-restart" class="btn btn-secondary btn-block">
           Restart Quest <span class="material-icons">refresh</span>
         </button>
       </div>
@@ -204,6 +212,6 @@
 
   </div>
 
-  <script src="app.js?v=72"></script>
+  <script src="app.js?v=74"></script>
 </body>
 </html>
