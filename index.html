@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schola - Everyday Hero Skill Quest</title>
+  <!-- Google Fonts Poppins & Material Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Material+Icons&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=57">
+</head>
+<body>
+
+  <!-- Main Responsive Container (Mobile Mockup) -->
+  <div class="app-container">
+    
+    <!-- Header Nav Bar -->
+    <header class="app-header">
+      <div class="header-left">
+        <img src="Public/✅ 05 White Border.png" alt="Schola Logo" class="header-logo">
+        <div class="mail-badge-container">
+          <span class="material-icons mail-icon">mail</span>
+          <span class="notification-count">1</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="lang-dropdown">
+          <span>EN</span>
+          <span class="material-icons dropdown-arrow">expand_more</span>
+        </div>
+        <button class="menu-btn">
+          <span class="material-icons">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Onboarding Screen -->
+    <div id="screen-onboarding" class="screen active">
+      <div class="hero-section">
+        <div class="hero-badge">QUEST 🚀</div>
+        <div class="onboarding-mascot-container">
+          <img src="Public/Schola_ Asset Library/ola/ola hunting.png" alt="Ola Hunting" class="onboarding-mascot-img">
+        </div>
+        <h1>Discover Your Hidden Superpowers</h1>
+        <p>Hi! I'm Ola! We are going on a quest to unlock the Chest of Talents!</p>
+      </div>
+
+      <div class="form-group">
+        <label for="student-name">First, what is your explorer name?</label>
+        <input type="text" id="student-name" placeholder="Enter your name..." autocomplete="off">
+      </div>
+
+      <button id="btn-start" class="btn btn-primary btn-block">
+        Let's Go!
+      </button>
+      <div class="bottom-spacer"></div>
+    </div>
+
+    <!-- Scenario / Quest Screen -->
+    <div id="screen-quest" class="screen">
+      <!-- Gem Inventory / Level Map Tracker -->
+      <div class="inventory-tracker">
+        <div class="level-indicator">
+          <div class="level-text-container">
+            <span id="level-number-label">Level 1</span>
+            <span id="level-location-name">Friendship Bridge</span>
+          </div>
+        </div>
+        <div class="gems-row">
+          <div class="gem-slot" id="slot-1"><span class="gem-inactive-emoji">🌉</span></div>
+          <div class="gem-slot" id="slot-2"><span class="gem-inactive-emoji">🧗</span></div>
+          <div class="gem-slot" id="slot-3"><span class="gem-inactive-emoji">🎪</span></div>
+        </div>
+      </div>
+
+      <div class="card-scenario">
+        <div id="scenario-visual-container"></div>
+      </div>
+
+      <div class="mascot-dialogue">
+        <div class="mascot-avatar">
+          <img src="Public/Ola Default.png" alt="Ola Mascot" class="mascot-img">
+        </div>
+        <div class="speech-bubble">
+          <div class="mascot-name" id="scenario-title">Ola</div>
+          <p id="scenario-description">Scenario description goes here...</p>
+        </div>
+      </div>
+
+      <div class="options-container" id="options-list">
+        <!-- Option buttons will be generated dynamically -->
+      </div>
+
+      <button id="btn-next-level" class="btn btn-primary btn-block" style="margin-top: 16px;" disabled>
+        Continue <span class="material-icons">arrow_forward</span>
+      </button>
+
+      <button id="btn-quest-restart" class="btn-text-restart">restart</button>
+
+      <div class="bottom-spacer"></div>
+    </div>
+
+    <!-- Animation / Reveal Transition Screen -->
+    <div id="screen-reveal" class="screen">
+      <div class="reveal-container">
+        <div class="chest-box" id="chest-box">
+          <span class="material-icons chest-icon" id="chest-icon">lock</span>
+        </div>
+        <h2 id="reveal-status-title">Inserting Gems...</h2>
+        <p class="translation-status" id="reveal-status-desc">Unlocking the Chest of Talents</p>
+      </div>
+    </div>
+
+    <!-- Results Dashboard Screen -->
+    <div id="screen-results" class="screen">
+      <div class="congrats-header">
+        <h2>Chest Unlocked! 🎉</h2>
+        <p><span id="user-display-name">Hero</span>, your top superpower gem is:</p>
+      </div>
+
+      <!-- Superpower Card -->
+      <div class="superpower-card">
+        <div class="superpower-badge">
+          <span class="material-icons" id="superpower-icon">stars</span>
+        </div>
+        <h3 id="superpower-title">Superpower Name</h3>
+        <p id="superpower-description">Professional definition of the everyday strength.</p>
+      </div>
+
+      <!-- Role Model Section -->
+      <div class="section-title">Meet Your Career Guardian</div>
+      
+      <div class="role-model-card">
+        <div class="role-model-header">
+          <div class="role-model-avatar">
+            <span class="material-icons">account_circle</span>
+          </div>
+          <div>
+            <h4 id="rm-name">Aiman, 24</h4>
+            <p id="rm-title">Role at Company</p>
+          </div>
+        </div>
+        
+        <div class="role-model-stats">
+          <div class="stat-badge">
+            <span class="material-icons">workspace_premium</span>
+            <span id="rm-scholarship">Scholarship</span>
+          </div>
+          <div class="stat-badge highlight">
+            <span class="material-icons">payments</span>
+            <span id="rm-salary">RM 4,000 - 6,000 / mo</span>
+          </div>
+        </div>
+
+        <p class="role-model-quote" id="rm-quote">
+          "Quote from role model..."
+        </p>
+      </div>
+
+      <!-- Call To Actions -->
+      <div class="action-footer">
+        <a href="https://schola.org.my/en" target="_blank" class="btn btn-primary btn-block">
+          Explore Scholarships & Careers <span class="material-icons">explore</span>
+        </a>
+        <button id="btn-restart" class="btn btn-secondary btn-block">
+          Restart Quest <span class="material-icons">refresh</span>
+        </button>
+      </div>
+      <div class="bottom-spacer"></div>
+    </div>
+
+  </div>
+
+  <script src="app.js?v=57"></script>
+</body>
+</html>
