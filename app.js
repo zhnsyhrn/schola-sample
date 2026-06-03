@@ -525,7 +525,7 @@ function processResults() {
     // Redesigned Strength Card DOM bindings
     superpowerTitle.innerText = details.title;
     superpowerDescription.innerText = details.description;
-    superpowerIcon.innerText = details.icon;
+    if (superpowerIcon) superpowerIcon.innerText = details.icon;
     
     // Apply dynamic colored theme classes
     const strengthCard = document.querySelector(".strength-card");
@@ -546,14 +546,10 @@ function processResults() {
       });
     }
     
-    // Render dynamic Malay quote box
+    // Render Ola quote bubble text
     const quoteText = document.getElementById("strength-quote-text");
     if (quoteText) {
       quoteText.innerText = details.quote;
-    }
-    const quoteContainer = document.querySelector(".strength-summary-quote");
-    if (quoteContainer) {
-      quoteContainer.className = "strength-summary-quote " + topDimension;
     }
     
     // Render matched role model
