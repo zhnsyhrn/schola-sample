@@ -210,6 +210,7 @@ let scores = {
 
 // DOM Elements
 const screenOnboarding = document.getElementById("screen-onboarding");
+const screenBriefing = document.getElementById("screen-briefing");
 const screenQuest = document.getElementById("screen-quest");
 const screenReveal = document.getElementById("screen-reveal");
 const screenResults = document.getElementById("screen-results");
@@ -219,6 +220,9 @@ const btnStart = document.getElementById("btn-start");
 const btnRestart = document.getElementById("btn-restart");
 const btnQuestRestart = document.getElementById("btn-quest-restart");
 const btnNextLevel = document.getElementById("btn-next-level");
+const btnNextLevelNatural = document.getElementById("btn-next-level-natural");
+const btnNextLevelSentinel = document.getElementById("btn-next-level-sentinel");
+const floatingBtnBar = document.getElementById("floating-btn-bar");
 
 const levelLocationName = document.getElementById("level-location-name");
 const scenarioTitle = document.getElementById("scenario-title");
@@ -247,14 +251,126 @@ if (btnNextLevel) {
   btnNextLevel.disabled = true;
 }
 
-btnStart.addEventListener("click", () => {
-  if (inputName.value.trim() !== "") {
-    userName = inputName.value.trim();
+// ---- Floating Continue Button Logic ----
+let floatObserver = null;
+let isButtonFloating = false;
+
+// Move button into the floating bar
+function floatButton() {
+  if (isButtonFloating) return;
+  if (!floatingBtnBar || !btnNextLevel) return;
+  isButtonFloating = true;
+  // Keep a placeholder height so the layout doesn't collapse
+  if (btnNextLevelNatural) btnNextLevelNatural.classList.add("placeholder");
+  floatingBtnBar.appendChild(btnNextLevel);
+  floatingBtnBar.classList.add("visible");
+  floatingBtnBar.removeAttribute("aria-hidden");
+}
+
+// Return button to its natural inline position
+function landButton() {
+  if (!isButtonFloating) return;
+  if (!btnNextLevelNatural || !btnNextLevel) return;
+  isButtonFloating = false;
+  btnNextLevelNatural.appendChild(btnNextLevel);
+  btnNextLevelNatural.classList.remove("placeholder");
+  if (floatingBtnBar) {
+    floatingBtnBar.classList.remove("visible");
+    floatingBtnBar.setAttribute("aria-hidden", "true");
   }
-  showScreen(screenQuest);
-  resetGemInventory();
-  loadScenario(0);
+}
+
+function setupFloatingButton() {
+  // Disconnect any previous observer
+  if (floatObserver) {
+    floatObserver.disconnect();
+    floatObserver = null;
+  }
+  // Always land before setting up fresh
+  landButton();
+
+  if (!btnNextLevelSentinel) return;
+
+  // The scroll container is .app-container
+  const scrollRoot = document.querySelector(".app-container");
+
+  floatObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (btnNextLevel && !btnNextLevel.disabled) {
+          if (!entry.isIntersecting) {
+            floatButton();
+          } else {
+            landButton();
+          }
+        } else {
+          landButton();
+        }
+      });
+    },
+    {
+      root: scrollRoot,
+      threshold: 0,
+      // Start floating when the sentinel scrolls 60px above the bottom edge
+      rootMargin: "0px 0px -60px 0px"
+    }
+  );
+
+  floatObserver.observe(btnNextLevelSentinel);
+}
+// ---- / Floating Continue Button Logic ----
+
+btnStart.addEventListener("click", () => {
+  const name = inputName.value.trim();
+
+  // Mandatory field validation
+  if (!name) {
+    inputName.classList.add("input-error");
+    // Show or create inline error message
+    let errMsg = document.getElementById("name-error-msg");
+    if (!errMsg) {
+      errMsg = document.createElement("p");
+      errMsg.id = "name-error-msg";
+      errMsg.className = "input-error-msg";
+      errMsg.textContent = "Please enter your explorer name to continue! 🙈";
+      inputName.parentNode.appendChild(errMsg);
+    }
+    errMsg.style.display = "block";
+    // Shake the input
+    inputName.classList.remove("input-shake");
+    void inputName.offsetWidth; // force reflow to restart animation
+    inputName.classList.add("input-shake");
+    inputName.focus();
+    return;
+  }
+
+  userName = name;
+
+  // Personalize the briefing title
+  const briefingTitle = document.getElementById("briefing-title");
+  if (briefingTitle) {
+    briefingTitle.textContent = `Ready, ${userName}? 🌟`;
+  }
+  showScreen(screenBriefing);
 });
+
+// Clear error state as soon as user starts typing
+inputName.addEventListener("input", () => {
+  inputName.classList.remove("input-error", "input-shake");
+  const errMsg = document.getElementById("name-error-msg");
+  if (errMsg) errMsg.style.display = "none";
+});
+
+
+// Begin Quest button on briefing screen
+const btnBeginQuest = document.getElementById("btn-begin-quest");
+if (btnBeginQuest) {
+  btnBeginQuest.addEventListener("click", () => {
+    showScreen(screenQuest);
+    resetGemInventory();
+    loadScenario(0);
+  });
+}
 
 const resetToOnboarding = () => {
   userName = "Hero";
@@ -271,7 +387,13 @@ const resetToOnboarding = () => {
   if (btnNextLevel) {
     btnNextLevel.disabled = true;
     btnNextLevel.classList.remove("btn-pulse-active");
-    btnNextLevel.innerHTML = `Continue <span class="material-icons">arrow_forward</span>`;
+    btnNextLevel.innerHTML = `Continue`;
+  }
+  // Land the button back to its natural position and stop observing
+  landButton();
+  if (floatObserver) {
+    floatObserver.disconnect();
+    floatObserver = null;
   }
 
   
@@ -303,7 +425,18 @@ function showScreen(screen) {
   if (container) {
     container.scrollTop = 0;
   }
-  [screenOnboarding, screenQuest, screenReveal, screenResults].forEach(s => {
+  // Always land the floating button
+  landButton();
+  // If navigating away from the quest screen, stop observing so the
+  // IntersectionObserver doesn't re-trigger when #screen-quest gets hidden
+  if (screen !== screenQuest) {
+    if (floatObserver) {
+      floatObserver.disconnect();
+      floatObserver = null;
+    }
+    if (floatingBtnBar) floatingBtnBar.classList.remove("visible");
+  }
+  [screenOnboarding, screenBriefing, screenQuest, screenReveal, screenResults].forEach(s => {
     s.classList.remove("active");
   });
   screen.classList.add("active");
@@ -315,6 +448,11 @@ function resetGemInventory() {
     const slot = document.getElementById(`slot-${i}`);
     slot.className = "gem-slot";
     slot.innerHTML = `<span class="gem-inactive-emoji">${placeholders[i - 1]}</span>`;
+  }
+  // Reset progress connectors
+  for (let i = 1; i <= 2; i++) {
+    const connector = document.getElementById(`connector-${i}`);
+    if (connector) connector.classList.remove("filled");
   }
 }
 
@@ -330,10 +468,12 @@ function loadScenario(index) {
   selectedOption = null;
   btnNextLevel.disabled = true;
   btnNextLevel.classList.remove("btn-pulse-active");
+  // Land the button before changing text / re-rendering
+  landButton();
   if (index === scenarios.length - 1) {
     btnNextLevel.innerHTML = `Unlock Chest <span class="material-icons">lock_open</span>`;
   } else {
-    btnNextLevel.innerHTML = `Continue <span class="material-icons">arrow_forward</span>`;
+    btnNextLevel.innerHTML = `Continue`;
   }
   
   // Highlight the current level slot
@@ -358,6 +498,12 @@ function loadScenario(index) {
   scenarioTitle.innerText = currentScenario.title;
   scenarioDescription.innerText = currentScenario.description;
   
+  // Set personalized instruction
+  const instructionLabel = document.getElementById("instruction-label");
+  if (instructionLabel) {
+    instructionLabel.innerText = `What will you do, ${userName}?`;
+  }
+  
   // Render Dynamic Visual Card
   renderVisual(currentScenario.visualType);
   
@@ -371,20 +517,26 @@ function loadScenario(index) {
       <span class="option-text">${opt.text}</span>
     `;
     btn.addEventListener("click", () => {
-      // Toggle selection styling on buttons
       const allBtns = optionsList.querySelectorAll(".option-btn");
       allBtns.forEach(b => b.classList.remove("selected"));
       btn.classList.add("selected");
-      
-      // Store selected option
       selectedOption = opt;
-      
+
       // Enable next button
       btnNextLevel.disabled = false;
       btnNextLevel.classList.add("btn-pulse-active");
+
+      // Re-trigger the observer so it immediately floats if needed
+      if (floatObserver && btnNextLevelSentinel) {
+        floatObserver.unobserve(btnNextLevelSentinel);
+        floatObserver.observe(btnNextLevelSentinel);
+      }
     });
     optionsList.appendChild(btn);
   });
+
+  // Start observing for floating button after options are rendered
+  setupFloatingButton();
 }
 
 // Next / Confirm button listener
@@ -400,6 +552,9 @@ btnNextLevel.addEventListener("click", () => {
     slot.classList.remove("current");
     slot.classList.add("active", selectedOption.gem);
   }
+  // Fill the connector that follows this slot (progress line advances)
+  const connector = document.getElementById(`connector-${currentStep + 1}`);
+  if (connector) connector.classList.add("filled");
   
   // Score updates
   scores[selectedOption.dimension] += selectedOption.weight;

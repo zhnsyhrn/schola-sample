@@ -217,7 +217,153 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* ---- Briefing Screen ---- */
+.briefing-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.briefing-header h1 {
+  margin-bottom: 6px;
+}
+
+.briefing-subtitle {
+  font-size: 0.85rem;
+  color: var(--color-text-medium);
+  line-height: 1.5;
+}
+
+/* How-it-works steps */
+.briefing-how {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+  background: #f8fafc;
+  border-radius: 18px;
+  padding: 16px 14px;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.briefing-step {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  animation: fadeIn 0.4s ease both;
+}
+
+.briefing-step:nth-child(2) { animation-delay: 0.08s; }
+.briefing-step:nth-child(3) { animation-delay: 0.16s; }
+
+.briefing-step-icon {
+  font-size: 1.5rem;
+  width: 42px;
+  height: 42px;
+  background: #ffffff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.briefing-step-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.briefing-step-text strong {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text-dark);
+}
+
+.briefing-step-text span {
+  font-size: 0.75rem;
+  color: var(--color-text-medium);
+  line-height: 1.4;
+}
+
+/* Level preview cards */
+.briefing-levels-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-text-medium);
+  margin-bottom: 10px;
+}
+
+.briefing-levels {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.briefing-level-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.07);
+  border-radius: 16px;
+  padding: 12px 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  animation: slideInCard 0.4s ease both;
+}
+
+.briefing-level-card:nth-child(1) { animation-delay: 0.05s; }
+.briefing-level-card:nth-child(2) { animation-delay: 0.15s; }
+.briefing-level-card:nth-child(3) { animation-delay: 0.25s; }
+
+@keyframes slideInCard {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.briefing-level-emoji {
+  font-size: 1.6rem;
+  width: 44px;
+  height: 44px;
+  background: rgba(52,175,250,0.08);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.briefing-level-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.briefing-level-number {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-primary-dark);
+}
+
+.briefing-level-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-text-dark);
+}
+
+.briefing-cta {
+  margin-top: auto;
+}
+
+/* ---- / Briefing Screen ---- */
+
 /* Hero Elements */
+
 .hero-section {
   margin-top: 10px;
   margin-bottom: 20px;
@@ -295,6 +441,35 @@ h1 {
   box-shadow: 0 0 0 3px rgba(52, 175, 250, 0.15);
 }
 
+/* Mandatory field error state */
+.form-group input.input-error {
+  border-color: #f44336;
+  background: #fff8f8;
+  box-shadow: 0 0 0 3px rgba(244, 67, 54, 0.12);
+}
+
+.form-group input.input-shake {
+  animation: inputShake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes inputShake {
+  0%, 100% { transform: translateX(0); }
+  15%       { transform: translateX(-6px); }
+  35%       { transform: translateX(6px); }
+  55%       { transform: translateX(-4px); }
+  75%       { transform: translateX(4px); }
+  90%       { transform: translateX(-2px); }
+}
+
+.input-error-msg {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #e53935;
+  text-align: center;
+  margin-top: 8px;
+  animation: fadeIn 0.2s ease;
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
@@ -350,6 +525,57 @@ h1 {
 .btn-block {
   width: 100%;
 }
+
+/* ---- Floating Continue Button ---- */
+
+/* Natural inline home for the button */
+.btn-next-level-natural {
+  margin-top: 16px;
+}
+
+/* The floating bar: anchored to the bottom of .app-container */
+.floating-btn-bar {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 20px 20px;
+  /* Gradient fade so it blends with content above */
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.97) 35%);
+  z-index: 200;
+  pointer-events: none; /* clicks pass through the gradient area */
+  display: none; /* hidden by default */
+  margin-top: -1px; /* avoid gap */
+}
+
+.floating-btn-bar.visible {
+  display: block;
+}
+
+/* The button inside the floating bar can receive clicks */
+.floating-btn-bar .btn {
+  pointer-events: all;
+  animation: floatIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  box-shadow: 0 8px 24px rgba(52, 175, 250, 0.4), 0 4px 0 #1494e3;
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Placeholder that keeps layout height when button is moved out */
+.btn-next-level-natural.placeholder {
+  visibility: hidden;
+}
+
+/* ---- / Floating Continue Button ---- */
 
 /* Treasure Hunt Inventory Tracker */
 .inventory-tracker {
@@ -407,7 +633,36 @@ h1 {
 
 .gems-row {
   display: flex;
-  gap: 8px;
+  align-items: center;
+  gap: 0; /* connectors handle spacing */
+}
+
+/* Connector line between gem slots */
+.gem-connector {
+  width: 18px;
+  height: 3px;
+  background: #e2e8f0;
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* The fill bar inside the connector */
+.gem-connector-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: var(--color-primary);
+  border-radius: 2px;
+  transition: width 0.5s ease;
+}
+
+/* When the preceding slot is active, fill the connector */
+.gem-connector.filled .gem-connector-fill {
+  width: 100%;
 }
 
 .gem-slot {
@@ -507,6 +762,13 @@ h1 {
 }
 
 /* Quiz Option Items */
+.instruction-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-dark);
+  margin: 16px 0 12px 6px;
+}
+
 .options-container {
   display: flex;
   flex-direction: column;
@@ -677,7 +939,7 @@ h1 {
   text-align: center;
   margin-bottom: 16px;
   position: relative;
-  overflow: hidden;
+  flex-shrink: 0; /* never compress — content was being clipped */
   transition: all 0.3s ease;
   background: #3DC8F5;
   box-shadow: none;
@@ -975,13 +1237,27 @@ h1 {
 }
 
 .role-model-quote {
-  font-size: 0.8rem;
-  line-height: 1.55;
+  font-size: 0.85rem;
+  line-height: 1.6;
   font-style: italic;
-  color: #4a5568;
-  border-left: 3.5px solid #34affa;
-  padding-left: 12px;
-  margin-top: 14px;
+  color: #334155;
+  background: #f4faff;
+  border-left: 4px solid var(--color-primary);
+  border-radius: 0 12px 12px 0;
+  padding: 16px 16px 16px 20px;
+  margin-top: 20px;
+  position: relative;
+}
+
+.role-model-quote::before {
+  content: "“";
+  font-family: Georgia, serif;
+  font-size: 4rem;
+  color: rgba(52, 175, 250, 0.15);
+  position: absolute;
+  top: -12px;
+  left: 10px;
+  line-height: 1;
 }
 
 .action-footer {

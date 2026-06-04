@@ -6,7 +6,7 @@
   <title>Schola - Everyday Hero Skill Quest</title>
   <!-- Google Fonts Poppins & Material Icons -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Material+Icons&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=77">
+  <link rel="stylesheet" href="style.css?v=83">
 </head>
 <body>
 
@@ -55,6 +55,71 @@
       <div class="bottom-spacer"></div>
     </div>
 
+    <!-- Briefing Screen -->
+    <div id="screen-briefing" class="screen">
+      <div class="briefing-header">
+        <div class="hero-badge">YOUR MISSION 🗺️</div>
+        <h1 id="briefing-title">Ready, Hero?</h1>
+        <p class="briefing-subtitle">Here's what's waiting for you on this quest…</p>
+      </div>
+
+      <!-- How it works -->
+      <div class="briefing-how">
+        <div class="briefing-step">
+          <div class="briefing-step-icon">🧭</div>
+          <div class="briefing-step-text">
+            <strong>Explore 3 Locations</strong>
+            <span>Each location has a real-life challenge</span>
+          </div>
+        </div>
+        <div class="briefing-step">
+          <div class="briefing-step-icon">💡</div>
+          <div class="briefing-step-text">
+            <strong>Make Your Choice</strong>
+            <span>Pick the action that feels most like YOU</span>
+          </div>
+        </div>
+        <div class="briefing-step">
+          <div class="briefing-step-icon">🏆</div>
+          <div class="briefing-step-text">
+            <strong>Unlock Your Superpower</strong>
+            <span>Discover your hidden talent at the end</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level preview cards -->
+      <div class="briefing-levels-label">Your 3 Locations</div>
+      <div class="briefing-levels">
+        <div class="briefing-level-card">
+          <div class="briefing-level-emoji">🌉</div>
+          <div class="briefing-level-info">
+            <div class="briefing-level-number">Level 1</div>
+            <div class="briefing-level-name">Friendship Bridge</div>
+          </div>
+        </div>
+        <div class="briefing-level-card">
+          <div class="briefing-level-emoji">🧗</div>
+          <div class="briefing-level-info">
+            <div class="briefing-level-number">Level 2</div>
+            <div class="briefing-level-name">Study Caves</div>
+          </div>
+        </div>
+        <div class="briefing-level-card">
+          <div class="briefing-level-emoji">🎪</div>
+          <div class="briefing-level-info">
+            <div class="briefing-level-number">Level 3</div>
+            <div class="briefing-level-name">Canteen Bazaar</div>
+          </div>
+        </div>
+      </div>
+
+      <button id="btn-begin-quest" class="btn btn-primary btn-block briefing-cta">
+        Begin Quest
+      </button>
+      <div class="bottom-spacer"></div>
+    </div>
+
     <!-- Scenario / Quest Screen -->
     <div id="screen-quest" class="screen">
       <!-- Gem Inventory / Level Map Tracker -->
@@ -67,7 +132,9 @@
         </div>
         <div class="gems-row">
           <div class="gem-slot" id="slot-1"><span class="gem-inactive-emoji">🌉</span></div>
+          <div class="gem-connector" id="connector-1"><div class="gem-connector-fill"></div></div>
           <div class="gem-slot" id="slot-2"><span class="gem-inactive-emoji">🧗</span></div>
+          <div class="gem-connector" id="connector-2"><div class="gem-connector-fill"></div></div>
           <div class="gem-slot" id="slot-3"><span class="gem-inactive-emoji">🎪</span></div>
         </div>
       </div>
@@ -86,15 +153,24 @@
         </div>
       </div>
 
+      <p class="instruction-label" id="instruction-label">What will you do, Hero?</p>
+
       <div class="options-container" id="options-list">
         <!-- Option buttons will be generated dynamically -->
       </div>
 
-      <button id="btn-next-level" class="btn btn-primary btn-block" style="margin-top: 16px;" disabled>
-        Continue <span class="material-icons">arrow_forward</span>
-      </button>
+      <!-- Sentinel: button position tracker -->
+      <div id="btn-next-level-sentinel"></div>
+      <div id="btn-next-level-natural" class="btn-next-level-natural">
+        <button id="btn-next-level" class="btn btn-primary btn-block" disabled>
+          Continue
+        </button>
+      </div>
 
       <button id="btn-quest-restart" class="btn-text-restart">restart</button>
+
+      <!-- Floating Continue Bar: only lives inside the quest screen -->
+      <div id="floating-btn-bar" class="floating-btn-bar" aria-hidden="true"></div>
 
       <div class="bottom-spacer"></div>
     </div>
@@ -210,8 +286,9 @@
       <div class="bottom-spacer"></div>
     </div>
 
+
   </div>
 
-  <script src="app.js?v=74"></script>
+  <script src="app.js?v=79"></script>
 </body>
 </html>
