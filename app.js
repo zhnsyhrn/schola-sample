@@ -107,7 +107,7 @@ const superpowers = {
         title: "Operations Manager",
         subtitle: "Pengurus Operasi",
         description: "They keep businesses running smoothly by coordinating teams and solving problems fast!",
-        icon: "🏢",
+        illustration: "Public/Sales_Manager.png",
         bgColor: "#E3F2FD",
         salary: "RM 5,000 – 9,000 / mo",
         link: "https://schola.org.my/en/directory/all-jobs"
@@ -116,7 +116,7 @@ const superpowers = {
         title: "HR Business Partner",
         subtitle: "Rakan Kongsi HR",
         description: "They help companies build great teams and create a positive workplace culture!",
-        icon: "🤝",
+        illustration: "Public/Human Resource Executive.png",
         bgColor: "#E8F5E9",
         salary: "RM 4,500 – 7,500 / mo",
         link: "https://schola.org.my/en/directory/all-jobs"
@@ -143,7 +143,7 @@ const superpowers = {
         title: "Content Creator",
         subtitle: "Pencipta Kandungan",
         description: "They create engaging videos, stories, and posts that inspire and entertain millions!",
-        icon: "🎨",
+        illustration: "Public/Content Creator.png",
         bgColor: "#FFF3E0",
         salary: "RM 3,500 – 7,000 / mo",
         link: "https://schola.org.my/en/directory/all-jobs"
@@ -152,7 +152,7 @@ const superpowers = {
         title: "Learning Designer",
         subtitle: "Pereka Pembelajaran",
         description: "They design fun and effective lessons that make learning feel like an adventure!",
-        icon: "📚",
+        illustration: "Public/UI UX Designer.png",
         bgColor: "#F3E5F5",
         salary: "RM 4,000 – 6,500 / mo",
         link: "https://schola.org.my/en/directory/all-jobs"
@@ -179,7 +179,7 @@ const superpowers = {
         title: "Financial Analyst",
         subtitle: "Penganalisis Kewangan",
         description: "They analyze money flows and help companies make smart financial decisions!",
-        icon: "📊",
+        illustration: "Public/Analyst (Investment Banker).png",
         bgColor: "#E8F5E9",
         salary: "RM 4,500 – 8,000 / mo",
         link: "https://schola.org.my/en/directory/all-jobs"
@@ -188,7 +188,7 @@ const superpowers = {
         title: "Data Analyst",
         subtitle: "Penganalisis Data",
         description: "They turn raw numbers into powerful insights that drive business strategy!",
-        icon: "🔍",
+        illustration: "Public/Data Analyst.png",
         bgColor: "#E3F2FD",
         salary: "RM 4,000 – 7,500 / mo",
         link: "https://schola.org.my/en/directory/all-jobs"
@@ -634,7 +634,7 @@ function processResults() {
       careerContainer.innerHTML = superpower.careers.map(career => `
         <div class="career-card">
           <div class="career-card-illustration" style="background:${career.bgColor}">
-            <span class="career-card-emoji">${career.icon}</span>
+            <img src="${career.illustration}" alt="${career.title} illustration" class="career-card-img">
             <span class="career-bookmark material-icons">bookmark_border</span>
           </div>
           <div class="career-card-body">

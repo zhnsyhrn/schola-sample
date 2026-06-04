@@ -1361,9 +1361,56 @@ h1 {
   background: #ffffff;
   border: 1.5px solid #e8f4fd;
   border-radius: 18px;
-  padding: 16px;
+  overflow: hidden;
+  padding: 0;
   box-shadow: 0 4px 16px rgba(52, 175, 250, 0.07);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Illustration banner — fills the top of the card like Schola website */
+.career-card-illustration {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  border-radius: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Character illustration fills the banner */
+.career-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* Bookmark icon in top-right corner */
+.career-bookmark {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 1.4rem !important;
+  color: rgba(30, 100, 180, 0.65);
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 8px;
+  padding: 2px;
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.career-bookmark:hover {
+  color: #1976d2;
+  transform: scale(1.1);
+}
+
+/* Card body below the illustration */
+.career-card-body {
+  padding: 14px 16px 16px;
 }
 
 .career-card:hover {
@@ -1436,5 +1483,63 @@ h1 {
   font-size: 0.68rem;
   font-weight: 600;
   white-space: nowrap;
+}
+
+/* ── Career Card Body Styles ── */
+.career-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--color-text-dark);
+  margin-bottom: 2px;
+  letter-spacing: -0.3px;
+}
+
+.career-subtitle {
+  font-size: 0.75rem;
+  color: var(--color-text-medium);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.career-description {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--color-text-dark);
+  margin: 0 0 10px;
+}
+
+.career-salary-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+
+.career-salary-label {
+  font-size: 0.7rem;
+  color: var(--color-text-medium);
+  font-weight: 500;
+}
+
+.career-salary-value {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--color-text-dark);
+}
+
+.career-learn-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.career-learn-more:hover {
+  color: var(--color-primary-dark);
 }
 
